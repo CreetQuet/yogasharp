@@ -230,6 +230,50 @@ public sealed class YogaNode : IDisposable {
         set => YogaNative.YGNodeStyleSetPositionType(_handle.DangerousGetHandle(), (int)value);
     }
 
+    public float Position {
+        set => YogaNative.YGNodeStyleSetPosition(_handle.DangerousGetHandle(), YGEdge.All, value);
+    }
+
+    public float PositionLeft
+    {
+        set => YogaNative.YGNodeStyleSetPosition(_handle.DangerousGetHandle(), YGEdge.Left, value);
+    }
+
+    public float PositionTop
+    {
+        set => YogaNative.YGNodeStyleSetPosition(_handle.DangerousGetHandle(), YGEdge.Top, value);
+    }
+
+    public float PositionRight
+    {
+        set => YogaNative.YGNodeStyleSetPosition(_handle.DangerousGetHandle(), YGEdge.Right, value);
+    }
+
+    public float PositionBottom
+    {
+        set => YogaNative.YGNodeStyleSetPosition(_handle.DangerousGetHandle(), YGEdge.Bottom, value);
+    }
+
+    public float PositionStart
+    {
+        set => YogaNative.YGNodeStyleSetPosition(_handle.DangerousGetHandle(), YGEdge.Start, value);
+    }
+
+    public float PositionEnd
+    {
+        set => YogaNative.YGNodeStyleSetPosition(_handle.DangerousGetHandle(), YGEdge.End, value);
+    }
+
+    public float PositionHorizontal
+    {
+        set => YogaNative.YGNodeStyleSetPosition(_handle.DangerousGetHandle(), YGEdge.Horizontal, value);
+    }
+
+    public float PositionVertical
+    {
+        set => YogaNative.YGNodeStyleSetPosition(_handle.DangerousGetHandle(), YGEdge.Vertical, value);
+    }
+
     public Wrap Wrap {
         set => YogaNative.YGNodeStyleSetFlexWrap(_handle.DangerousGetHandle(), (int)value);
     }
