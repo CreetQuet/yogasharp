@@ -47,13 +47,6 @@ internal static class YogaNative {
         YGDirection parentDirection);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void YGNodeMarkDirty(IntPtr node);
-
-    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
-    [return: MarshalAs(UnmanagedType.I1)]
-    public static extern bool YGNodeIsDirty(IntPtr node);
-
-    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern float YGNodeLayoutGetLeft(IntPtr node);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
