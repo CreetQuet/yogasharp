@@ -7,7 +7,7 @@
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageId>YogaSharp.Layout</PackageId>
-        <Version>1.0.6-preview</Version>
+        <Version>1.0.6</Version>
         <Authors>CreetQuet</Authors>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>
