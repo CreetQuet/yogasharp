@@ -63,6 +63,30 @@ public sealed class YogaNode : IDisposable {
         YogaNative.YGNodeLayoutGetHeight(_handle.DangerousGetHandle())
     );
 
+    /// <summary>
+    /// True when a measure function has been attached to this node. Yoga only permits
+    /// dirtying nodes that own a measure function.
+    /// </summary>
+    public bool HasMeasureFunction => _managedMeasureFunc != null;
+
+    /// <summary>
+    /// Whether Yoga currently considers this node dirty (i.e. it will be re-laid-out and,
+    /// for measure nodes, re-measured on the next CalculateLayout).
+    /// </summary>
+    public bool IsDirty => YogaNative.YGNodeIsDirty(_handle.DangerousGetHandle());
+
+    /// <summary>
+    /// Mark this node dirty so Yoga re-invokes its measure function on the next layout
+    /// pass, discarding the cached measurement. Required after the measured content
+    /// changes (e.g. a label's text or font size) without any Yoga style property
+    /// changing — otherwise Yoga reuses the stale cached size. No-op on nodes without a
+    /// measure function, since Yoga forbids (and asserts on) dirtying those directly.
+    /// </summary>
+    public void MarkDirty() {
+        if (_managedMeasureFunc == null) return;
+        YogaNative.YGNodeMarkDirty(_handle.DangerousGetHandle());
+    }
+
     public void SetMeasureFunction(MeasureFunction measureFunc) {
         _managedMeasureFunc = measureFunc;
         _measureFuncDelegate = NativeMeasureFunc;
